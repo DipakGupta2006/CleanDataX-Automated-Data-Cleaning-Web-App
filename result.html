@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Data Lab - Cleaned Result</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <style>
+        *{
+            box-sizing: border-box;
+            font-family: "Segoe UI", Arial, sans-serif;
+        }
+
+        body{
+            margin: 0;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #141e30, #243b55);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        
+        .container{
+            background: #ffffff;
+            width: 520px;
+            padding: 35px 30px;
+            border-radius: 14px;
+            text-align: center;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.35);
+        }
+
+        h1{
+            margin-bottom: 10px;
+            color: #243b55;
+        }
+
+        p{
+            color: #555;
+            margin-bottom: 25px;
+            font-size: 15px;
+        }
+
+        .file-box{
+            background: #f4f6f8;
+            padding: 14px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            font-weight: 600;
+            color: #333;
+            font-size: 15px;
+        }
+
+        .btn{
+            display: inline-block;
+            margin-top: 10px;
+            padding: 12px 24px;
+            border-radius: 8px;
+            background: #243b55;
+            color: #fff;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 15px;
+            transition: 0.3s;
+        }
+
+        .btn:hover{
+            background: #182c40;
+        }
+
+        .home-btn{
+            display: inline-block;
+            margin-top: 12px;
+            margin-left: 10px;
+            padding: 10px 22px;
+            border-radius: 8px;
+            background: #1abc9c;
+            color: #fff;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 14px;
+            transition: 0.3s;
+        }
+
+        .home-btn:hover{
+            background: #159a80;
+        }
+
+        footer{
+            margin-top: 22px;
+            font-size: 12px;
+            color: #888;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>✅ Data Cleaned Successfully</h1>
+        <p>Your dataset has been cleaned and is ready to download.</p>
+
+        <div class="file-box">
+            📁 Output File: <b>{{ filename }}</b>
+        </div>
+
+<a href="/download/{{ filename }}" class="btn">⬇ Download Cleaned File</a>
+        <a href="/" class="home-btn">🏠 Upload Another File</a>
+
+        <footer>
+            © 2026 Data Lab Project | Built by Dipak
+        </footer>
+    </div>
+
+</body>
+</html>

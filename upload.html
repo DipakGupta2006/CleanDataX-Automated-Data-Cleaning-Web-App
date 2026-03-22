@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Data Lab - Upload Dataset</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <style>
+        *{
+            box-sizing: border-box;
+            font-family: "Segoe UI", Arial, sans-serif;
+        }
+
+        body{
+            margin: 0;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .container{
+            background: #ffffff;
+            width: 420px;
+            padding: 35px 30px;
+            border-radius: 12px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+
+        h1{
+            margin-bottom: 8px;
+            color: #2c5364;
+        }
+
+        p{
+            font-size: 14px;
+            color: #555;
+            margin-bottom: 25px;
+        }
+
+        .input-box{
+            text-align: left;
+            margin-bottom: 15px;
+        }
+
+        .input-box label{
+            font-weight: 600;
+            color: #2c5364;
+            font-size: 14px;
+            display: block;
+            margin-bottom: 6px;
+        }
+
+        .input-box input{
+            width: 100%;
+            padding: 10px;
+            border-radius: 6px;
+            border: 1px solid #ccc;
+            font-size: 14px;
+        }
+
+        .upload-box{
+            border: 2px dashed #2c5364;
+            border-radius: 10px;
+            padding: 25px 15px;
+            cursor: pointer;
+            transition: 0.3s;
+            margin-bottom: 10px;
+        }
+
+        .upload-box:hover{
+            background: #f4f8fb;
+        }
+
+        input[type="file"]{
+            display: none;
+        }
+
+        .upload-box label{
+            cursor: pointer;
+            font-weight: 600;
+            color: #2c5364;
+        }
+
+        .btn{
+            margin-top: 20px;
+            width: 100%;
+            padding: 12px;
+            border: none;
+            border-radius: 8px;
+            background: #2c5364;
+            color: white;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .btn:hover{
+            background: #1b3b4b;
+        }
+
+        footer{
+            margin-top: 20px;
+            font-size: 12px;
+            color: #777;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>📊 Data Lab</h1>
+        <p>Upload your raw dataset and get a cleaned file instantly</p>
+
+        <form action="/" method="post" enctype="multipart/form-data">
+            
+            <div class="input-box">
+                <label>Cleaned File Name (without extension)</label>
+                <input type="text" name="output_name" placeholder="eg: cleaned_data" required>
+            </div>
+
+            <div class="upload-box">
+                <label id="file-label" for="file">Click to select CSV / Excel file</label>
+                <input type="file" id="file" name="file" accept=".csv,.xlsx" required onchange="showFileName(this)">
+            </div>
+
+            <script>
+                function showFileName(input) {
+                    if (input.files && input.files[0]) {
+                        document.getElementById("file-label").innerText = "Selected: " + input.files[0].name;
+                    }
+                }
+            </script>
+
+            <button type="submit" class="btn">Upload & Clean</button>
+        </form>
+
+        <footer>
+            © 2026 Data Lab Project | Built by Dipak
+        </footer>
+    </div>
+
+</body>
+</html>
